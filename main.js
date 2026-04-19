@@ -120,22 +120,37 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
   function removeBook(bookId) {
-    const bookIndex = books.findIndex((b) => b.id === bookId);
-    if (bookIndex !== -1) {
-      books.splice(bookIndex, 1);
-      saveData();
+    const isConfirmed = confirm("Hapus buku ini?");
+    if (isConfirmed) {
+      const bookIndex = books.findIndex((b) => b.id === bookId);
+      if (bookIndex !== -1) {
+        books.splice(bookIndex, 1);
+        saveData();
+      }
     }
   }
 
   function editBook(book) {
-    document.getElementById("bookFormTitle").value = book.title;
-    document.getElementById("bookFormAuthor").value = book.author;
-    document.getElementById("bookFormYear").value = book.year;
-    document.getElementById("bookFormIsComplete").checked = book.isComplete;
+    const isConfirmed = confirm(`Edit buku "${book.title}"?`);
+    if (isConfirmed) {
+      document.getElementById("bookFormTitle").value = book.title;
+      document.getElementById("bookFormAuthor").value = book.author;
+      document.getElementById("bookFormYear").value = book.year;
+      document.getElementById("bookFormIsComplete").checked = book.isComplete;
 
-    removeBook(book.id);
-    showPage("add");
-    window.scrollTo({ top: 0, behavior: "smooth" });
+      const submitBtn = document.getElementById("bookFormSubmit");
+      submitBtn.innerHTML = "Masukkan Buku ke rak";
+      submitBtn.style.backgroundColor = "#070401";
+
+      const bookIndex = books.findIndex((b) => b.id === book.id);
+      if (bookIndex !== -1) {
+        books.splice(bookIndex, 1);
+        saveData();
+      }
+
+      showPage("add");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
   }
 
   // Pencarian Buku
